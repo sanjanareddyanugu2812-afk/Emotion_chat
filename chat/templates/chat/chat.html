@@ -1,0 +1,62 @@
+{% extends 'chat/base.html' %}
+{% load static %}
+
+{% block title %}Chat - EmoBot{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <div class="bot-info">
+            <div class="bot-avatar">🤖</div>
+            <div>
+                <h3>EmoBot</h3>
+                <span class="status-indicator">Always here for you</span>
+            </div>
+        </div>
+        <div class="encryption-badge" title="Messages are encrypted on your device before sending">
+            🔒 End-to-End Encrypted
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chat-log">
+        <!-- Static Welcome Message -->
+        <div class="message-wrapper bot-wrapper">
+            <div class="message-bubble bot-bubble">
+                Hi {{ username }}! I'm EmoBot. I'm here to listen, support you, and chat about whatever is on your mind. How are you feeling today?
+            </div>
+        </div>
+        
+        <!-- Typing Indicator (Hidden by default) -->
+        <div class="typing-indicator-wrapper" id="typing-indicator" style="display: none;">
+            <div class="message-bubble bot-bubble typing-bubble">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-input-area">
+        <form id="chat-form" class="chat-form">
+            <input 
+                type="text" 
+                id="chat-message-input" 
+                placeholder="Type your message here..." 
+                autocomplete="off" 
+                required
+            >
+            <button type="submit" id="chat-message-submit" class="btn btn-primary send-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+        <div class="disclaimer-text">
+            For emergencies, please contact your local crisis hotline. EmoBot provides emotional support, not medical advice.
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}
